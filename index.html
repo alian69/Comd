@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Termux Command Dictionary – Offline</title>
+<style>
+  :root{
+    --bg:#0e1220;--panel:#141935;--panel2:#1a2050;--text:#eef1ff;--muted:#aeb4ff;
+    --border:#2a3169;--tag:#232b66;--accent:#7aa2ff;--ok:#6ef3a5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 10% 0%, #121640 0%, var(--bg) 40%) fixed;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.55}
+  header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg, rgba(14,18,32,.95), rgba(14,18,32,.7));backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 16px}
+  h1{margin:0 0 6px;font-size:22px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .toolbar{display:grid;grid-template-columns:1fr 240px;gap:10px;align-items:center}
+  input[type="search"]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+  .count{font-weight:600;color:var(--accent)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+  nav a{text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:12px}
+  main.wrap{padding-top:12px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:16px;padding:14px;margin:12px 0 18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  h2{margin:0 0 12px;font-size:18px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);padding:8px;white-space:nowrap}
+  tbody td{padding:10px 8px;border-bottom:1px dashed rgba(255,255,255,.06);vertical-align:top;font-size:13.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+  .tag{padding:3px 8px;border-radius:999px;background:var(--tag);border:1px solid var(--border);color:var(--text);font-size:11px;white-space:nowrap}
+  .copy{padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;font-size:12px}
+  .copy.ok{border-color:var(--ok)}
+  footer.wrap{color:var(--muted);font-size:12px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Termux Command Dictionary</h1>
+    <div class="sub">Every command includes: what it does, where it works, and a short example. Use the search bar to filter instantly.</div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search (e.g., ls, ssh, termux, zip, permissions, python)" />
+      <div>Total visible: <span id="total" class="count">0</span></div>
+    </div>
+    <nav>
+      <a href="#session-navigation">Session & Navigation</a>
+      <a href="#files">Files & Folders</a>
+      <a href="#text">View & Edit Text</a>
+      <a href="#pkg">Package Management</a>
+      <a href="#system">System & Monitoring</a>
+      <a href="#process">Processes & Jobs</a>
+      <a href="#network">Networking</a>
+      <a href="#archive">Archiving & Compression</a>
+      <a href="#perm">Permissions & Ownership</a>
+      <a href="#shell">Shell & Shortcuts</a>
+      <a href="#dev">Development (Git, Python, Node, PHP, C)</a>
+      <a href="#termux">Termux ↔ Android Integrations</a>
+      <a href="#extras">Useful Extras</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="content">
+
+  <!-- 1. Session & Navigation -->
+  <section id="session-navigation" class="card">
+    <h2>1) Session & Navigation</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <!-- Navigation -->
+      <tr data-search="pwd print working directory current path">
+        <td class="mono">pwd</td><td>Show current directory</td><td><span class="tag">Filesystem</span></td><td><code>pwd</code></td><td><button class="copy" data-copy="pwd">Copy</button></td>
+      </tr>
+      <tr data-search="ls list files folders">
+        <td class="mono">ls</td><td>List files/folders</td><td><span class="tag">Filesystem</span></td><td><code>ls -la</code></td><td><button class="copy" data-copy="ls -la">Copy</button></td>
+      </tr>
+      <tr data-search="cd change directory">
+        <td class="mono">cd &lt;dir&gt;</td><td>Change directory</td><td><span class="tag">Filesystem</span></td><td><code>cd downloads</code></td><td><button class="copy" data-copy="cd downloads">Copy</button></td>
+      </tr>
+      <tr data-search="cd .. go up parent">
+        <td class="mono">cd ..</td><td>Go up one level</td><td><span class="tag">Filesystem</span></td><td><code>cd ..</code></td><td><button class="copy" data-copy="cd ..">Copy</button></td>
+      </tr>
+      <tr data-search="cd / root">
+        <td class="mono">cd /</td><td>Go to root directory</td><td><span class="tag">Filesystem</span></td><td><code>cd /</code></td><td><button class="copy" data-copy="cd /">Copy</button></td>
+      </tr>
+      <tr data-search="tree directory tree view">
+        <td class="mono">tree</td><td>Show directory tree</td><td><span class="tag">Filesystem</span></td><td><code>tree -L 2</code></td><td><button class="copy" data-copy="tree -L 2">Copy</button></td>
+      </tr>
+      <tr data-search="whoami user name">
+        <td class="mono">whoami</td><td>Show username</td><td><span class="tag">System</span></td><td><code>whoami</code></td><td><button class="copy" data-copy="whoami">Copy</button></td>
+      </tr>
+      <tr data-search="id uid gid groups">
+        <td class="mono">id</td><td>Show UID/GID/groups</td><td><span class="tag">System</span></td><td><code>id</code></td><td><button class="copy" data-copy="id">Copy</button></td>
+      </tr>
+      <tr data-search="clear screen terminal">
+        <td class="mono">clear</td><td>Clear screen</td><td><span class="tag">Terminal UI</span></td><td><code>clear</code></td><td><button class="copy" data-copy="clear">Copy</button></td>
+      </tr>
+      <tr data-search="history previous commands">
+        <td class="mono">history</td><td>Show command history</td><td><span class="tag">Shell</span></td><td><code>history | tail</code></td><td><button class="copy" data-copy="history">Copy</button></td>
+      </tr>
+      <tr data-search="exit close session">
+        <td class="mono">exit</td><td>Close session</td><td><span class="tag">Shell</span></td><td><code>exit</code></td><td><button class="copy" data-copy="exit">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 2. Files & Folders -->
+  <section id="files" class="card">
+    <h2>2) Files & Folders</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="touch create file">
+        <td class="mono">touch &lt;file&gt;</td><td>Create empty file</td><td><span class="tag">Filesystem</span></td><td><code>touch notes.txt</code></td><td><button class="copy" data-copy="touch notes.txt">Copy</button></td>
+      </tr>
+      <tr data-search="cat view file">
+        <td class="mono">cat &lt;file&gt;</td><td>Print file content</td><td><span class="tag">Filesystem</span></td><td><code>cat notes.txt</code></td><td><button class="copy" data-copy="cat notes.txt">Copy</button></td>
+      </tr>
+      <tr data-search="less view file pager">
+        <td class="mono">less &lt;file&gt;</td><td>View file with pager</td><td><span class="tag">Filesystem</span></td><td><code>less long.txt</code></td><td><button class="copy" data-copy="less long.txt">Copy</button></td>
+      </tr>
+      <tr data-search="head first lines">
+        <td class="mono">head &lt;file&gt;</td><td>Show first lines</td><td><span class="tag">Filesystem</span></td><td><code>head -n 20 log.txt</code></td><td><button class="copy" data-copy="head -n 20 log.txt">Copy</button></td>
+      </tr>
+      <tr data-search="tail last lines follow">
+        <td class="mono">tail &lt;file&gt;</td><td>Show last lines</td><td><span class="tag">Filesystem</span></td><td><code>tail -f app.log</code></td><td><button class="copy" data-copy="tail -f app.log">Copy</button></td>
+      </tr>
+      <tr data-search="nl number lines">
+        <td class="mono">nl &lt;file&gt;</td><td>Number lines</td><td><span class="tag">Filesystem</span></td><td><code>nl code.py</code></td><td><button class="copy" data-copy="nl code.py">Copy</button></td>
+      </tr>
+      <tr data-search="wc word count lines bytes">
+        <td class="mono">wc &lt;file&gt;</td><td>Count lines/words</td><td><span class="tag">Filesystem</span></td><td><code>wc -l data.csv</code></td><td><button class="copy" data-copy="wc -l data.csv">Copy</button></td>
+      </tr>
+      <tr data-search="mkdir create directory">
+        <td class="mono">mkdir &lt;dir&gt;</td><td>Create folder</td><td><span class="tag">Filesystem</span></td><td><code>mkdir projects</code></td><td><button class="copy" data-copy="mkdir projects">Copy</button></td>
+      </tr>
+      <tr data-search="mkdir -p parents">
+        <td class="mono">mkdir -p a/b/c</td><td>Create nested folders</td><td><span class="tag">Filesystem</span></td><td><code>mkdir -p src/assets/img</code></td><td><button class="copy" data-copy="mkdir -p src/assets/img">Copy</button></td>
+      </tr>
+      <tr data-search="rmdir remove empty directory">
+        <td class="mono">rmdir &lt;dir&gt;</td><td>Remove empty folder</td><td><span class="tag">Filesystem</span></td><td><code>rmdir empty_dir</code></td><td><button class="copy" data-copy="rmdir empty_dir">Copy</button></td>
+      </tr>
+      <tr data-search="rm remove file recursive force">
+        <td class="mono">rm &lt;file&gt;</td><td>Delete file</td><td><span class="tag">Filesystem</span></td><td><code>rm temp.log</code></td><td><button class="copy" data-copy="rm temp.log">Copy</button></td>
+      </tr>
+      <tr data-search="rm -rf dangerous delete directory">
+        <td class="mono">rm -rf &lt;dir&gt;</td><td>Delete folder (force)</td><td><span class="tag">Filesystem ⚠︎</span></td><td><code>rm -rf build/</code></td><td><button class="copy" data-copy="rm -rf build/">Copy</button></td>
+      </tr>
+      <tr data-search="cp copy file">
+        <td class="mono">cp &lt;src&gt; &lt;dst&gt;</td><td>Copy file</td><td><span class="tag">Filesystem</span></td><td><code>cp config.json config.bak</code></td><td><button class="copy" data-copy="cp config.json config.bak">Copy</button></td>
+      </tr>
+      <tr data-search="cp -r copy directory recursive">
+        <td class="mono">cp -r &lt;dir&gt; &lt;dst&gt;</td><td>Copy folder</td><td><span class="tag">Filesystem</span></td><td><code>cp -r site/ site-backup/</code></td><td><button class="copy" data-copy="cp -r site/ site-backup/">Copy</button></td>
+      </tr>
+      <tr data-search="mv move rename">
+        <td class="mono">mv &lt;src&gt; &lt;dst&gt;</td><td>Move or rename</td><td><span class="tag">Filesystem</span></td><td><code>mv old.txt new.txt</code></td><td><button class="copy" data-copy="mv old.txt new.txt">Copy</button></td>
+      </tr>
+      <tr data-search="find search files">
+        <td class="mono">find &lt;path&gt; -name</td><td>Find files/folders</td><td><span class="tag">Filesystem</span></td><td><code>find . -name "*.js"</code></td><td><button class="copy" data-copy='find . -name "*.js"'>Copy</button></td>
+      </tr>
+      <tr data-search="grep search in files">
+        <td class="mono">grep &lt;pattern&gt;</td><td>Search text in files</td><td><span class="tag">Filesystem</span></td><td><code>grep -R "token" .</code></td><td><button class="copy" data-copy='grep -R "token" .'>Copy</button></td>
+      </tr>
+      <tr data-search="sed stream edit replace">
+        <td class="mono">sed</td><td>Find/replace in stream</td><td><span class="tag">Shell</span></td><td><code>sed -i 's/old/new/g' file</code></td><td><button class="copy" data-copy="sed -i 's/old/new/g' file">Copy</button></td>
+      </tr>
+      <tr data-search="awk columns parse">
+        <td class="mono">awk</td><td>Process text columns</td><td><span class="tag">Shell</span></td><td><code>awk '{print $1}' file</code></td><td><button class="copy" data-copy="awk '{print $1}' file">Copy</button></td>
+      </tr>
+      <tr data-search="cut select columns">
+        <td class="mono">cut</td><td>Cut columns/bytes</td><td><span class="tag">Shell</span></td><td><code>cut -d, -f1 data.csv</code></td><td><button class="copy" data-copy="cut -d, -f1 data.csv">Copy</button></td>
+      </tr>
+      <tr data-search="sort sort lines">
+        <td class="mono">sort</td><td>Sort lines</td><td><span class="tag">Shell</span></td><td><code>sort -n scores.txt</code></td><td><button class="copy" data-copy="sort -n scores.txt">Copy</button></td>
+      </tr>
+      <tr data-search="uniq unique lines">
+        <td class="mono">uniq</td><td>Unique filter</td><td><span class="tag">Shell</span></td><td><code>sort ips.txt | uniq</code></td><td><button class="copy" data-copy="sort ips.txt | uniq">Copy</button></td>
+      </tr>
+      <tr data-search="tee split output">
+        <td class="mono">tee</td><td>Write to file + stdout</td><td><span class="tag">Shell</span></td><td><code>cmd | tee out.txt</code></td><td><button class="copy" data-copy="cmd | tee out.txt">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 3. View & Edit Text -->
+  <section id="text" class="card">
+    <h2>3) View & Edit Text</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="nano editor">
+        <td class="mono">nano &lt;file&gt;</td><td>Edit file (easy editor)</td><td><span class="tag">Editor</span></td><td><code>nano notes.md</code></td><td><button class="copy" data-copy="nano notes.md">Copy</button></td>
+      </tr>
+      <tr data-search="vi vim editor">
+        <td class="mono">vi &lt;file&gt;</td><td>Edit file (vi)</td><td><span class="tag">Editor</span></td><td><code>vi config.ini</code></td><td><button class="copy" data-copy="vi config.ini">Copy</button></td>
+      </tr>
+      <tr data-search="echo write file append redirect">
+        <td class="mono">echo</td><td>Print or write text</td><td><span class="tag">Shell</span></td><td><code>echo "hi" &gt; a.txt</code></td><td><button class="copy" data-copy='echo "hi" > a.txt'>Copy</button></td>
+      </tr>
+      <tr data-search="printf format text">
+        <td class="mono">printf</td><td>Formatted printing</td><td><span class="tag">Shell</span></td><td><code>printf "%s\n" hello</code></td><td><button class="copy" data-copy='printf "%s\n" hello'>Copy</button></td>
+      </tr>
+      <tr data-search="dos2unix fix line endings">
+        <td class="mono">dos2unix</td><td>Fix Windows newlines</td><td><span class="tag">Filesystem</span></td><td><code>dos2unix script.sh</code></td><td><button class="copy" data-copy="dos2unix script.sh">Copy</button></td>
+      </tr>
+      <tr data-search="iconv convert encoding utf-8">
+        <td class="mono">iconv</td><td>Convert text encoding</td><td><span class="tag">Shell</span></td><td><code>iconv -f cp1252 -t utf-8 in &gt; out</code></td><td><button class="copy" data-copy="iconv -f cp1252 -t utf-8 in > out">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 4. Package Management -->
+  <section id="pkg" class="card">
+    <h2>4) Package Management (pkg/apt)</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="pkg update refresh">
+        <td class="mono">pkg update</td><td>Refresh package lists</td><td><span class="tag">Package Manager</span></td><td><code>pkg update</code></td><td><button class="copy" data-copy="pkg update">Copy</button></td>
+      </tr>
+      <tr data-search="pkg upgrade all">
+        <td class="mono">pkg upgrade</td><td>Upgrade installed packages</td><td><span class="tag">Package Manager</span></td><td><code>pkg upgrade</code></td><td><button class="copy" data-copy="pkg upgrade">Copy</button></td>
+      </tr>
+      <tr data-search="pkg install">
+        <td class="mono">pkg install &lt;name&gt;</td><td>Install package</td><td><span class="tag">Package Manager</span></td><td><code>pkg install python</code></td><td><button class="copy" data-copy="pkg install python">Copy</button></td>
+      </tr>
+      <tr data-search="pkg uninstall remove">
+        <td class="mono">pkg uninstall &lt;name&gt;</td><td>Remove package</td><td><span class="tag">Package Manager</span></td><td><code>pkg uninstall nodejs</code></td><td><button class="copy" data-copy="pkg uninstall nodejs">Copy</button></td>
+      </tr>
+      <tr data-search="pkg search find package">
+        <td class="mono">pkg search &lt;name&gt;</td><td>Search for package</td><td><span class="tag">Package Manager</span></td><td><code>pkg search git</code></td><td><button class="copy" data-copy="pkg search git">Copy</button></td>
+      </tr>
+      <tr data-search="pkg list-all">
+        <td class="mono">pkg list-all</td><td>List all available</td><td><span class="tag">Package Manager</span></td><td><code>pkg list-all</code></td><td><button class="copy" data-copy="pkg list-all">Copy</button></td>
+      </tr>
+      <tr data-search="apt update">
+        <td class="mono">apt update</td><td>Refresh lists (APT)</td><td><span class="tag">Package Manager</span></td><td><code>apt update</code></td><td><button class="copy" data-copy="apt update">Copy</button></td>
+      </tr>
+      <tr data-search="apt upgrade">
+        <td class="mono">apt upgrade</td><td>Upgrade (APT)</td><td><span class="tag">Package Manager</span></td><td><code>apt upgrade</code></td><td><button class="copy" data-copy="apt upgrade">Copy</button></td>
+      </tr>
+      <tr data-search="apt install">
+        <td class="mono">apt install &lt;name&gt;</td><td>Install (APT)</td><td><span class="tag">Package Manager</span></td><td><code>apt install clang</code></td><td><button class="copy" data-copy="apt install clang">Copy</button></td>
+      </tr>
+      <tr data-search="apt remove">
+        <td class="mono">apt remove &lt;name&gt;</td><td>Remove (APT)</td><td><span class="tag">Package Manager</span></td><td><code>apt remove php</code></td><td><button class="copy" data-copy="apt remove php">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 5. System & Monitoring -->
+  <section id="system" class="card">
+    <h2>5) System & Monitoring</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="uname kernel">
+        <td class="mono">uname -a</td><td>Kernel/System info</td><td><span class="tag">System</span></td><td><code>uname -a</code></td><td><button class="copy" data-copy="uname -a">Copy</button></td>
+      </tr>
+      <tr data-search="uptime load">
+        <td class="mono">uptime</td><td>Uptime & load</td><td><span class="tag">System</span></td><td><code>uptime</code></td><td><button class="copy" data-copy="uptime">Copy</button></td>
+      </tr>
+      <tr data-search="top processes monitor">
+        <td class="mono">top</td><td>Live process view</td><td><span class="tag">System</span></td><td><code>top</code></td><td><button class="copy" data-copy="top">Copy</button></td>
+      </tr>
+      <tr data-search="htop interactive monitor">
+        <td class="mono">htop</td><td>Interactive process view</td><td><span class="tag">System (install)</span></td><td><code>htop</code></td><td><button class="copy" data-copy="htop">Copy</button></td>
+      </tr>
+      <tr data-search="df disk usage">
+        <td class="mono">df -h</td><td>Disk usage (fs)</td><td><span class="tag">System</span></td><td><code>df -h</code></td><td><button class="copy" data-copy="df -h">Copy</button></td>
+      </tr>
+      <tr data-search="du folder size">
+        <td class="mono">du -sh &lt;dir&gt;</td><td>Folder size</td><td><span class="tag">Filesystem</span></td><td><code>du -sh ~/storage</code></td><td><button class="copy" data-copy="du -sh ~/storage">Copy</button></td>
+      </tr>
+      <tr data-search="free memory ram">
+        <td class="mono">free -h</td><td>Memory usage</td><td><span class="tag">System</span></td><td><code>free -h</code></td><td><button class="copy" data-copy="free -h">Copy</button></td>
+      </tr>
+      <tr data-search="date time">
+        <td class="mono">date</td><td>Show date/time</td><td><span class="tag">System</span></td><td><code>date</code></td><td><button class="copy" data-copy="date">Copy</button></td>
+      </tr>
+      <tr data-search="cal calendar">
+        <td class="mono">cal</td><td>Show calendar</td><td><span class="tag">System</span></td><td><code>cal</code></td><td><button class="copy" data-copy="cal">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 6. Processes & Jobs -->
+  <section id="process" class="card">
+    <h2>6) Processes & Jobs</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="ps list processes">
+        <td class="mono">ps</td><td>List processes</td><td><span class="tag">System</span></td><td><code>ps -A</code></td><td><button class="copy" data-copy="ps -A">Copy</button></td>
+      </tr>
+      <tr data-search="pgrep process id by name">
+        <td class="mono">pgrep &lt;name&gt;</td><td>Find PIDs by name</td><td><span class="tag">System</span></td><td><code>pgrep python</code></td><td><button class="copy" data-copy="pgrep python">Copy</button></td>
+      </tr>
+      <tr data-search="kill stop process">
+        <td class="mono">kill &lt;PID&gt;</td><td>Stop process by ID</td><td><span class="tag">System</span></td><td><code>kill 1234</code></td><td><button class="copy" data-copy="kill 1234">Copy</button></td>
+      </tr>
+      <tr data-search="killall by name">
+        <td class="mono">killall &lt;name&gt;</td><td>Stop processes by name</td><td><span class="tag">System</span></td><td><code>killall node</code></td><td><button class="copy" data-copy="killall node">Copy</button></td>
+      </tr>
+      <tr data-search="jobs background">
+        <td class="mono">jobs</td><td>List shell jobs</td><td><span class="tag">Shell</span></td><td><code>jobs</code></td><td><button class="copy" data-copy="jobs">Copy</button></td>
+      </tr>
+      <tr data-search="bg background">
+        <td class="mono">bg %1</td><td>Send job to background</td><td><span class="tag">Shell</span></td><td><code>bg %1</code></td><td><button class="copy" data-copy="bg %1">Copy</button></td>
+      </tr>
+      <tr data-search="fg foreground">
+        <td class="mono">fg %1</td><td>Bring job to foreground</td><td><span class="tag">Shell</span></td><td><code>fg %1</code></td><td><button class="copy" data-copy="fg %1">Copy</button></td>
+      </tr>
+      <tr data-search="nohup keep running">
+        <td class="mono">nohup cmd &amp;</td><td>Run immune to hangups</td><td><span class="tag">Shell</span></td><td><code>nohup python app.py &amp;</code></td><td><button class="copy" data-copy="nohup python app.py &">Copy</button></td>
+      </tr>
+      <tr data-search="time measure">
+        <td class="mono">time cmd</td><td>Measure run time</td><td><span class="tag">Shell</span></td><td><code>time ls -R</code></td><td><button class="copy" data-copy="time ls -R">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 7. Networking -->
+  <section id="network" class="card">
+    <h2>7) Networking</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="ping connectivity">
+        <td class="mono">ping &lt;host&gt;</td><td>Test connection</td><td><span class="tag">Network</span></td><td><code>ping google.com</code></td><td><button class="copy" data-copy="ping google.com">Copy</button></td>
+      </tr>
+      <tr data-search="curl fetch http request">
+        <td class="mono">curl &lt;url&gt;</td><td>HTTP request/download</td><td><span class="tag">Network</span></td><td><code>curl -I https://ex.com</code></td><td><button class="copy" data-copy="curl -I https://example.com">Copy</button></td>
+      </tr>
+      <tr data-search="wget download">
+        <td class="mono">wget &lt;url&gt;</td><td>Download file</td><td><span class="tag">Network</span></td><td><code>wget https://ex/file.zip</code></td><td><button class="copy" data-copy="wget https://example.com/file.zip">Copy</button></td>
+      </tr>
+      <tr data-search="ifconfig net-tools">
+        <td class="mono">ifconfig</td><td>Show interfaces</td><td><span class="tag">Network (net-tools)</span></td><td><code>ifconfig</code></td><td><button class="copy" data-copy="ifconfig">Copy</button></td>
+      </tr>
+      <tr data-search="ip addr iproute2">
+        <td class="mono">ip addr</td><td>Show IP addresses</td><td><span class="tag">Network</span></td><td><code>ip addr</code></td><td><button class="copy" data-copy="ip addr">Copy</button></td>
+      </tr>
+      <tr data-search="netstat sockets ports">
+        <td class="mono">netstat -tulnp</td><td>List listening ports</td><td><span class="tag">Network</span></td><td><code>netstat -tulnp</code></td><td><button class="copy" data-copy="netstat -tulnp">Copy</button></td>
+      </tr>
+      <tr data-search="ss sockets">
+        <td class="mono">ss -tulpn</td><td>List sockets/ports</td><td><span class="tag">Network</span></td><td><code>ss -tulpn</code></td><td><button class="copy" data-copy="ss -tulpn">Copy</button></td>
+      </tr>
+      <tr data-search="ssh remote login">
+        <td class="mono">ssh user@host</td><td>Remote shell</td><td><span class="tag">Network (openssh)</span></td><td><code>ssh root@1.2.3.4</code></td><td><button class="copy" data-copy="ssh root@1.2.3.4">Copy</button></td>
+      </tr>
+      <tr data-search="scp copy over ssh">
+        <td class="mono">scp src user@h:dst</td><td>Copy via SSH</td><td><span class="tag">Network</span></td><td><code>scp file user@h:/tmp/</code></td><td><button class="copy" data-copy="scp file user@host:/tmp/">Copy</button></td>
+      </tr>
+      <tr data-search="ftp">
+        <td class="mono">ftp host</td><td>FTP client</td><td><span class="tag">Network (install)</span></td><td><code>ftp 1.2.3.4</code></td><td><button class="copy" data-copy="ftp 1.2.3.4">Copy</button></td>
+      </tr>
+      <tr data-search="python http server">
+        <td class="mono">python -m http.server</td><td>Quick web server</td><td><span class="tag">Dev/Network</span></td><td><code>python -m http.server 8080</code></td><td><button class="copy" data-copy="python -m http.server 8080">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 8. Archiving -->
+  <section id="archive" class="card">
+    <h2>8) Archiving & Compression</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="tar create archive">
+        <td class="mono">tar -cvf a.tar dir</td><td>Create tar archive</td><td><span class="tag">Filesystem</span></td><td><code>tar -cvf site.tar site/</code></td><td><button class="copy" data-copy="tar -cvf site.tar site/">Copy</button></td>
+      </tr>
+      <tr data-search="tar extract">
+        <td class="mono">tar -xvf a.tar</td><td>Extract tar</td><td><span class="tag">Filesystem</span></td><td><code>tar -xvf site.tar</code></td><td><button class="copy" data-copy="tar -xvf site.tar">Copy</button></td>
+      </tr>
+      <tr data-search="tar gz compress">
+        <td class="mono">tar -czvf a.tar.gz dir</td><td>Create tar.gz</td><td><span class="tag">Filesystem</span></td><td><code>tar -czvf site.tgz site/</code></td><td><button class="copy" data-copy="tar -czvf site.tgz site/">Copy</button></td>
+      </tr>
+      <tr data-search="tar xz extract">
+        <td class="mono">tar -xzvf a.tgz</td><td>Extract tar.gz</td><td><span class="tag">Filesystem</span></td><td><code>tar -xzvf site.tgz</code></td><td><button class="copy" data-copy="tar -xzvf site.tgz">Copy</button></td>
+      </tr>
+      <tr data-search="zip create">
+        <td class="mono">zip -r file.zip dir</td><td>Create zip</td><td><span class="tag">Filesystem</span></td><td><code>zip -r backup.zip src/</code></td><td><button class="copy" data-copy="zip -r backup.zip src/">Copy</button></td>
+      </tr>
+      <tr data-search="unzip extract">
+        <td class="mono">unzip file.zip</td><td>Extract zip</td><td><span class="tag">Filesystem</span></td><td><code>unzip theme.zip</code></td><td><button class="copy" data-copy="unzip theme.zip">Copy</button></td>
+      </tr>
+      <tr data-search="gzip compress file">
+        <td class="mono">gzip file</td><td>Gzip a file</td><td><span class="tag">Filesystem</span></td><td><code>gzip logs.txt</code></td><td><button class="copy" data-copy="gzip logs.txt">Copy</button></td>
+      </tr>
+      <tr data-search="gunzip decompress file">
+        <td class="mono">gunzip file.gz</td><td>Ungzip file</td><td><span class="tag">Filesystem</span></td><td><code>gunzip logs.txt.gz</code></td><td><button class="copy" data-copy="gunzip logs.txt.gz">Copy</button></td>
+      </tr>
+      <tr data-search="xz compress">
+        <td class="mono">xz file</td><td>XZ compress</td><td><span class="tag">Filesystem</span></td><td><code>xz big.bin</code></td><td><button class="copy" data-copy="xz big.bin">Copy</button></td>
+      </tr>
+      <tr data-search="unxz extract">
+        <td class="mono">unxz file.xz</td><td>Un-XZ file</td><td><span class="tag">Filesystem</span></td><td><code>unxz big.bin.xz</code></td><td><button class="copy" data-copy="unxz big.bin.xz">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 9. Permissions & Ownership -->
+  <section id="perm" class="card">
+    <h2>9) Permissions & Ownership</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="chmod executable make script run">
+        <td class="mono">chmod +x file.sh</td><td>Make executable</td><td><span class="tag">Filesystem</span></td><td><code>chmod +x build.sh</code></td><td><button class="copy" data-copy="chmod +x build.sh">Copy</button></td>
+      </tr>
+      <tr data-search="chmod numeric">
+        <td class="mono">chmod 644 file</td><td>Set file mode</td><td><span class="tag">Filesystem</span></td><td><code>chmod 600 id_rsa</code></td><td><button class="copy" data-copy="chmod 600 id_rsa">Copy</button></td>
+      </tr>
+      <tr data-search="chown change owner">
+        <td class="mono">chown user file</td><td>Change owner</td><td><span class="tag">Filesystem</span></td><td><code>chown u file</code></td><td><button class="copy" data-copy="chown user file">Copy</button></td>
+      </tr>
+      <tr data-search="umask default permissions">
+        <td class="mono">umask</td><td>Show/set default perms</td><td><span class="tag">Shell</span></td><td><code>umask 022</code></td><td><button class="copy" data-copy="umask 022">Copy</button></td>
+      </tr>
+      <tr data-search="file detect type">
+        <td class="mono">file &lt;name&gt;</td><td>Detect file type</td><td><span class="tag">Filesystem</span></td><td><code>file image.png</code></td><td><button class="copy" data-copy="file image.png">Copy</button></td>
+      </tr>
+      <tr data-search="stat metadata">
+        <td class="mono">stat &lt;name&gt;</td><td>File metadata</td><td><span class="tag">Filesystem</span></td><td><code>stat notes.txt</code></td><td><button class="copy" data-copy="stat notes.txt">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 10. Shell & Shortcuts -->
+  <section id="shell" class="card">
+    <h2>10) Shell & Shortcuts</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="alias create shortcut">
+        <td class="mono">alias ll='ls -la'</td><td>Create command alias</td><td><span class="tag">Shell</span></td><td><code>alias gs='git status'</code></td><td><button class="copy" data-copy="alias ll='ls -la'">Copy</button></td>
+      </tr>
+      <tr data-search="unalias remove alias">
+        <td class="mono">unalias ll</td><td>Remove alias</td><td><span class="tag">Shell</span></td><td><code>unalias gs</code></td><td><button class="copy" data-copy="unalias ll">Copy</button></td>
+      </tr>
+      <tr data-search="export set env var">
+        <td class="mono">export VAR=val</td><td>Set environment var</td><td><span class="tag">Shell</span></td><td><code>export PATH=$PATH:~/bin</code></td><td><button class="copy" data-copy="export PATH=$PATH:~/bin">Copy</button></td>
+      </tr>
+      <tr data-search="printenv getenv">
+        <td class="mono">printenv</td><td>Show env vars</td><td><span class="tag">Shell</span></td><td><code>printenv PATH</code></td><td><button class="copy" data-copy="printenv PATH">Copy</button></td>
+      </tr>
+      <tr data-search="source reload profile">
+        <td class="mono">source file</td><td>Run file in shell</td><td><span class="tag">Shell</span></td><td><code>source ~/.bashrc</code></td><td><button class="copy" data-copy="source ~/.bashrc">Copy</button></td>
+      </tr>
+      <tr data-search="which where command">
+        <td class="mono">which cmd</td><td>Find command path</td><td><span class="tag">Shell</span></td><td><code>which python</code></td><td><button class="copy" data-copy="which python">Copy</button></td>
+      </tr>
+      <tr data-search="whereis binaries man">
+        <td class="mono">whereis cmd</td><td>Locate program/man</td><td><span class="tag">Shell</span></td><td><code>whereis git</code></td><td><button class="copy" data-copy="whereis git">Copy</button></td>
+      </tr>
+      <tr data-search="man help">
+        <td class="mono">man cmd</td><td>Show manual page</td><td><span class="tag">Docs</span></td><td><code>man tar</code></td><td><button class="copy" data-copy="man tar">Copy</button></td>
+      </tr>
+      <tr data-search="help builtin">
+        <td class="mono">help</td><td>Shell builtins help</td><td><span class="tag">Docs</span></td><td><code>help cd</code></td><td><button class="copy" data-copy="help cd">Copy</button></td>
+      </tr>
+      <tr data-search="ctrl keys shortcuts">
+        <td class="mono">Ctrl+C / Ctrl+D / Ctrl+Z</td><td>Stop / EOF / Suspend</td><td><span class="tag">Keyboard</span></td><td><code>Use during runs</code></td><td><button class="copy" data-copy="Ctrl+C">Copy</button></td>
+      </tr>
+      <tr data-search="history recall !! bang">
+        <td class="mono">!! / !n</td><td>Repeat last / nth</td><td><span class="tag">Shell</span></td><td><code>!!</code></td><td><button class="copy" data-copy="!!">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 11. Development -->
+  <section id="dev" class="card">
+    <h2>11) Development (Git, Python, Node, PHP, C/C++)</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <!-- Git -->
+      <tr data-search="git clone repository">
+        <td class="mono">git clone &lt;url&gt;</td><td>Clone repository</td><td><span class="tag">Dev (git)</span></td><td><code>git clone https://github.com/u/r</code></td><td><button class="copy" data-copy="git clone https://github.com/user/repo">Copy</button></td>
+      </tr>
+      <tr data-search="git status">
+        <td class="mono">git status</td><td>Repo status</td><td><span class="tag">Dev</span></td><td><code>git status</code></td><td><button class="copy" data-copy="git status">Copy</button></td>
+      </tr>
+      <tr data-search="git add">
+        <td class="mono">git add .</td><td>Stage changes</td><td><span class="tag">Dev</span></td><td><code>git add .</code></td><td><button class="copy" data-copy="git add .">Copy</button></td>
+      </tr>
+      <tr data-search="git commit">
+        <td class="mono">git commit -m</td><td>Save staged</td><td><span class="tag">Dev</span></td><td><code>git commit -m "msg"</code></td><td><button class="copy" data-copy='git commit -m "msg"'>Copy</button></td>
+      </tr>
+      <tr data-search="git push">
+        <td class="mono">git push</td><td>Upload commits</td><td><span class="tag">Dev</span></td><td><code>git push origin main</code></td><td><button class="copy" data-copy="git push origin main">Copy</button></td>
+      </tr>
+      <tr data-search="git pull">
+        <td class="mono">git pull</td><td>Update from remote</td><td><span class="tag">Dev</span></td><td><code>git pull</code></td><td><button class="copy" data-copy="git pull">Copy</button></td>
+      </tr>
+      <tr data-search="git log">
+        <td class="mono">git log --oneline</td><td>Commit history</td><td><span class="tag">Dev</span></td><td><code>git log --oneline</code></td><td><button class="copy" data-copy="git log --oneline">Copy</button></td>
+      </tr>
+      <!-- Python -->
+      <tr data-search="python run script pip venv">
+        <td class="mono">python</td><td>Run Python/REPL</td><td><span class="tag">Dev (python)</span></td><td><code>python main.py</code></td><td><button class="copy" data-copy="python main.py">Copy</button></td>
+      </tr>
+      <tr data-search="pip install packages">
+        <td class="mono">pip install &lt;pkg&gt;</td><td>Install Python pkg</td><td><span class="tag">Dev</span></td><td><code>pip install requests</code></td><td><button class="copy" data-copy="pip install requests">Copy</button></td>
+      </tr>
+      <tr data-search="python -m venv virtualenv">
+        <td class="mono">python -m venv v</td><td>Create virtual env</td><td><span class="tag">Dev</span></td><td><code>python -m venv .venv</code></td><td><button class="copy" data-copy="python -m venv .venv">Copy</button></td>
+      </tr>
+      <tr data-search="source venv activate">
+        <td class="mono">source v/bin/activate</td><td>Activate venv</td><td><span class="tag">Dev</span></td><td><code>source .venv/bin/activate</code></td><td><button class="copy" data-copy="source .venv/bin/activate">Copy</button></td>
+      </tr>
+      <!-- Node -->
+      <tr data-search="node run js">
+        <td class="mono">node</td><td>Run Node.js</td><td><span class="tag">Dev (nodejs)</span></td><td><code>node server.js</code></td><td><button class="copy" data-copy="node server.js">Copy</button></td>
+      </tr>
+      <tr data-search="npm install init run">
+        <td class="mono">npm</td><td>Node package tool</td><td><span class="tag">Dev</span></td><td><code>npm i express</code></td><td><button class="copy" data-copy="npm i express">Copy</button></td>
+      </tr>
+      <!-- PHP -->
+      <tr data-search="php run builtin server">
+        <td class="mono">php</td><td>Run PHP</td><td><span class="tag">Dev (php)</span></td><td><code>php -S 0.0.0.0:8080 -t public</code></td><td><button class="copy" data-copy="php -S 0.0.0.0:8080 -t public">Copy</button></td>
+      </tr>
+      <!-- C/C++ -->
+      <tr data-search="gcc compile c">
+        <td class="mono">gcc a.c -o a</td><td>Compile C</td><td><span class="tag">Dev (clang)</span></td><td><code>gcc hello.c -o hello</code></td><td><button class="copy" data-copy="gcc hello.c -o hello">Copy</button></td>
+      </tr>
+      <tr data-search="g++ compile c++">
+        <td class="mono">g++ a.cpp -o a</td><td>Compile C++</td><td><span class="tag">Dev (clang)</span></td><td><code>g++ main.cpp -o app</code></td><td><button class="copy" data-copy="g++ main.cpp -o app">Copy</button></td>
+      </tr>
+      <!-- HTTP quickies -->
+      <tr data-search="python simple server upload">
+        <td class="mono">curl -F upload=@f</td><td>Upload via curl</td><td><span class="tag">Network</span></td><td><code>curl -F "f=@x.png" http://h</code></td><td><button class="copy" data-copy='curl -F "f=@x.png" http://host/upload'>Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 12. Termux Android Integrations -->
+  <section id="termux" class="card">
+    <h2>12) Termux ↔ Android Integrations</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="termux-setup-storage storage permission sdcard shared">
+        <td class="mono">termux-setup-storage</td><td>Grant storage + mount ~/storage</td><td><span class="tag">Android</span></td><td><code>termux-setup-storage</code></td><td><button class="copy" data-copy="termux-setup-storage">Copy</button></td>
+      </tr>
+      <tr data-search="termux-open open file android app">
+        <td class="mono">termux-open &lt;file&gt;</td><td>Open file via Android</td><td><span class="tag">Android</span></td><td><code>termux-open pic.jpg</code></td><td><button class="copy" data-copy="termux-open pic.jpg">Copy</button></td>
+      </tr>
+      <tr data-search="termux-open-url browser">
+        <td class="mono">termux-open-url &lt;url&gt;</td><td>Open URL in browser</td><td><span class="tag">Android</span></td><td><code>termux-open-url https://example.com</code></td><td><button class="copy" data-copy="termux-open-url https://example.com">Copy</button></td>
+      </tr>
+      <tr data-search="termux-share android share sheet">
+        <td class="mono">termux-share &lt;file&gt;</td><td>Share file (Android)</td><td><span class="tag">Android</span></td><td><code>termux-share report.pdf</code></td><td><button class="copy" data-copy="termux-share report.pdf">Copy</button></td>
+      </tr>
+      <tr data-search="termux-toast notification toast">
+        <td class="mono">termux-toast "msg"</td><td>Show toast</td><td><span class="tag">Android</span></td><td><code>termux-toast "Done"</code></td><td><button class="copy" data-copy='termux-toast "Done"'>Copy</button></td>
+      </tr>
+      <tr data-search="termux-notification statusbar">
+        <td class="mono">termux-notification --title --content</td><td>Post notification</td><td><span class="tag">Android</span></td><td><code>termux-notification --title "Build" --content "OK"</code></td><td><button class="copy" data-copy='termux-notification --title "Build" --content "OK"'>Copy</button></td>
+      </tr>
+      <tr data-search="termux-clipboard-set copy">
+        <td class="mono">termux-clipboard-set</td><td>Copy to clipboard</td><td><span class="tag">Android</span></td><td><code>termux-clipboard-set "key"</code></td><td><button class="copy" data-copy='termux-clipboard-set "key"'>Copy</button></td>
+      </tr>
+      <tr data-search="termux-clipboard-get paste">
+        <td class="mono">termux-clipboard-get</td><td>Read clipboard</td><td><span class="tag">Android</span></td><td><code>termux-clipboard-get</code></td><td><button class="copy" data-copy="termux-clipboard-get">Copy</button></td>
+      </tr>
+      <tr data-search="termux-battery-status">
+        <td class="mono">termux-battery-status</td><td>Battery info (JSON)</td><td><span class="tag">Android</span></td><td><code>termux-battery-status</code></td><td><button class="copy" data-copy="termux-battery-status">Copy</button></td>
+      </tr>
+      <tr data-search="termux-location gps">
+        <td class="mono">termux-location</td><td>Get location (perm)</td><td><span class="tag">Android</span></td><td><code>termux-location</code></td><td><button class="copy" data-copy="termux-location">Copy</button></td>
+      </tr>
+      <tr data-search="termux-camera-photo capture">
+        <td class="mono">termux-camera-photo out.jpg</td><td>Take a photo</td><td><span class="tag">Android</span></td><td><code>termux-camera-photo pic.jpg</code></td><td><button class="copy" data-copy="termux-camera-photo pic.jpg">Copy</button></td>
+      </tr>
+      <tr data-search="termux-microphone-record audio">
+        <td class="mono">termux-microphone-record out.wav</td><td>Record audio</td><td><span class="tag">Android</span></td><td><code>termux-microphone-record note.wav</code></td><td><button class="copy" data-copy="termux-microphone-record note.wav">Copy</button></td>
+      </tr>
+      <tr data-search="termux-sms-send message">
+        <td class="mono">termux-sms-send -n NUM "msg"</td><td>Send SMS (perm)</td><td><span class="tag">Android</span></td><td><code>termux-sms-send -n 017xxxx "Hi"</code></td><td><button class="copy" data-copy='termux-sms-send -n 01700000000 "Hi"'>Copy</button></td>
+      </tr>
+      <tr data-search="termux-vibrate">
+        <td class="mono">termux-vibrate -d 200</td><td>Vibrate device</td><td><span class="tag">Android</span></td><td><code>termux-vibrate -d 200</code></td><td><button class="copy" data-copy="termux-vibrate -d 200">Copy</button></td>
+      </tr>
+      <tr data-search="termux-volume music set">
+        <td class="mono">termux-volume music 5</td><td>Set volume stream</td><td><span class="tag">Android</span></td><td><code>termux-volume music 5</code></td><td><button class="copy" data-copy="termux-volume music 5">Copy</button></td>
+      </tr>
+      <tr data-search="termux-brightness">
+        <td class="mono">termux-brightness 150</td><td>Set screen brightness</td><td><span class="tag">Android</span></td><td><code>termux-brightness 150</code></td><td><button class="copy" data-copy="termux-brightness 150">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 13. Useful Extras -->
+  <section id="extras" class="card">
+    <h2>13) Useful Extras</h2>
+    <div class="table-wrap"><table><thead><tr>
+      <th>Command</th><th>What it does</th><th>Where</th><th>Example</th><th></th>
+    </tr></thead><tbody>
+      <tr data-search="bc calculator">
+        <td class="mono">bc</td><td>Calculator (expr)</td><td><span class="tag">Shell</span></td><td><code>echo '2+2' | bc</code></td><td><button class="copy" data-copy="echo '2+2' | bc">Copy</button></td>
+      </tr>
+      <tr data-search="jq json parse">
+        <td class="mono">jq</td><td>JSON processor</td><td><span class="tag">Shell</span></td><td><code>cat data.json | jq .</code></td><td><button class="copy" data-copy="cat data.json | jq .">Copy</button></td>
+      </tr>
+      <tr data-search="base64 encode decode">
+        <td class="mono">base64</td><td>Encode/decode base64</td><td><span class="tag">Shell</span></td><td><code>base64 -d in.b64 &gt; out</code></td><td><button class="copy" data-copy="base64 -d in.b64 > out">Copy</button></td>
+      </tr>
+      <tr data-search="sha256sum checksum">
+        <td class="mono">sha256sum file</td><td>Hash checksum</td><td><span class="tag">Security</span></td><td><code>sha256sum app.apk</code></td><td><button class="copy" data-copy="sha256sum app.apk">Copy</button></td>
+      </tr>
+      <tr data-search="md5sum checksum">
+        <td class="mono">md5sum file</td><td>MD5 checksum</td><td><span class="tag">Security</span></td><td><code>md5sum app.apk</code></td><td><button class="copy" data-copy="md5sum app.apk">Copy</button></td>
+      </tr>
+      <tr data-search="dd copy disk image">
+        <td class="mono">dd if= of=</td><td>Raw copy/convert</td><td><span class="tag">System ⚠︎</span></td><td><code>dd if=a.iso of=/dev/sdX</code></td><td><button class="copy" data-copy="dd if=a.iso of=/dev/sdX">Copy</button></td>
+      </tr>
+      <tr data-search="cron termux-job-scheduler">
+        <td class="mono">termux-job-scheduler</td><td>Schedule jobs</td><td><span class="tag">Android</span></td><td><code>termux-job-scheduler --help</code></td><td><button class="copy" data-copy="termux-job-scheduler --help">Copy</button></td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Ready for offline use. Save this file as <code>termux_command_dictionary.html</code> and open in any browser.
+</footer>
+
+<script>
+  const rows = Array.from(document.querySelectorAll('tbody tr'));
+  const total = document.getElementById('total');
+  function applyFilter(q){
+    const n = q.trim().toLowerCase();
+    let visible = 0;
+    rows.forEach(tr=>{
+      const hay = (tr.getAttribute('data-search')||'') + ' ' + tr.innerText.toLowerCase();
+      const show = !n || hay.indexOf(n) !== -1;
+      tr.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    total.textContent = String(visible);
+  }
+  applyFilter('');
+  document.getElementById('search').addEventListener('input', e=>applyFilter(e.target.value));
+
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const t = btn.getAttribute('data-copy') || '';
+      try{
+        await navigator.clipboard.writeText(t);
+        btn.classList.add('ok'); btn.textContent='Copied';
+        setTimeout(()=>{btn.classList.remove('ok'); btn.textContent='Copy';}, 1100);
+      }catch(e){ alert('Copy failed. Long-press to copy.'); }
+    });
+  });
+</script>
+</body>
+</html>
